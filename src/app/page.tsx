@@ -1,5 +1,10 @@
-import Image from 'next/image';
+import { SideBar, Timer } from '@/components';
 
 export default function Home() {
-  return <div></div>;
+  return (
+    <div>
+      <SideBar />
+      <Timer />
+    </div>
+  );
 }
