@@ -1,12 +1,15 @@
 import * as s from './page.css';
-import { SideBar, Timer } from '@/components';
+import { SideBar, Timer, TodoList } from '@/components';
 
 export default function Home() {
   return (
     <div className={s.container}>
       <SideBar />
 
-      <Timer />
+      <main className={s.mainContent}>
+        <Timer />
+        <TodoList />
+      </main>
     </div>
   );
 }
