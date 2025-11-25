@@ -13,6 +13,12 @@ export const mainContent = style({
   padding: '32px',
   display: 'flex',
   gap: '24px',
-  flexWrap: 'wrap',
+
   alignItems: 'flex-start',
+
+  '@media': {
+    '(max-width: 1100px)': {
+      flexWrap: 'wrap',
+    },
+  },
 });

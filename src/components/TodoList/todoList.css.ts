@@ -24,7 +24,7 @@ export const container = style({
   flexDirection: 'column',
   gap: '20px',
   minWidth: '320px',
-  maxWidth: '500px',
+  width: '100%',
   minHeight: '544px',
 });
 

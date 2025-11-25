@@ -23,6 +23,7 @@ export const container = style({
   flexDirection: 'column',
   gap: '24px',
   minWidth: '320px',
+  width: '100%',
 });
 
 export const header = style({
