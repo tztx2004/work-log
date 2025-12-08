@@ -4,6 +4,7 @@ const withVanillaExtract = createVanillaExtractPlugin();
 
 const nextConfig: NextConfig = {
   /* config options here */
+  output: 'standalone',
 };
 
 module.exports = withVanillaExtract(nextConfig);
