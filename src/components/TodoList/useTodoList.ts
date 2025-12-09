@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 
 export interface Todo {
@@ -19,28 +21,32 @@ export interface TodoListActions {
 
 const STORAGE_KEY = 'work-log-todos';
 
-export function useTodoList(): TodoListState & TodoListActions {
-  const [todos, setTodos] = useState<Todo[]>(() => {
-    // localStorage에서 초기 데이터 로드
+export default function useTodoList(): TodoListState & TodoListActions {
+  // 초기값을 항상 빈 배열로 설정 (서버/클라이언트 동일)
+  const [todos, setTodos] = useState<Todo[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // 클라이언트에서만 localStorage 데이터 로드
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         try {
-          return JSON.parse(stored);
+          setTodos(JSON.parse(stored));
         } catch {
-          return [];
+          // 파싱 실패 시 빈 배열 유지
         }
       }
+      setIsLoaded(true);
     }
-    return [];
-  });
+  }, []);
 
-  // todos 변경 시 localStorage에 저장
+  // todos 변경 시 localStorage에 저장 (초기 로드 후에만)
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (isLoaded && typeof window !== 'undefined') {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
     }
-  }, [todos]);
+  }, [todos, isLoaded]);
 
   // 새 할일 추가
   const addTodo = (text: string) => {

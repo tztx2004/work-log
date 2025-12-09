@@ -1,8 +1,11 @@
 'use client';
 
-import { useState, KeyboardEvent } from 'react';
-import { useTodoList } from './useTodoList';
 import * as s from './todoList.css';
+
+import { useState, KeyboardEvent } from 'react';
+
+import useTodoList from './useTodoList';
+import TodoItem from './TodoItem';
 
 export default function TodoList() {
   const { todos, addTodo, toggleTodo, deleteTodo } = useTodoList();
@@ -47,54 +50,12 @@ export default function TodoList() {
           <div className={s.emptyState}>아직 할일이 없습니다.</div>
         ) : (
           todos.map((todo) => (
-            <div
+            <TodoItem
               key={todo.id}
-              className={`${s.todoItem} ${
-                todo.completed ? s.todoItemCompleted : ''
-              }`}
-            >
-              {/* 체크박스 */}
-              <div className={s.checkboxWrapper}>
-                <input
-                  type='checkbox'
-                  checked={todo.completed}
-                  onChange={() => toggleTodo(todo.id)}
-                  className={s.checkbox}
-                />
-              </div>
-
-              {/* 할일 텍스트 */}
-              <div
-                className={`${s.todoText} ${
-                  todo.completed ? s.todoTextCompleted : ''
-                }`}
-              >
-                {todo.text}
-              </div>
-
-              {/* 삭제 버튼 */}
-              <button
-                onClick={() => deleteTodo(todo.id)}
-                className={s.deleteButton}
-                aria-label='삭제'
-              >
-                <svg
-                  width='16'
-                  height='16'
-                  viewBox='0 0 24 24'
-                  fill='none'
-                  stroke='currentColor'
-                  strokeWidth='2'
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                >
-                  <polyline points='3 6 5 6 21 6' />
-                  <path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2' />
-                  <line x1='10' y1='11' x2='10' y2='17' />
-                  <line x1='14' y1='11' x2='14' y2='17' />
-                </svg>
-              </button>
-            </div>
+              todo={todo}
+              toggleTodo={toggleTodo}
+              deleteTodo={deleteTodo}
+            />
           ))
         )}
       </div>
